@@ -1,5 +1,7 @@
 # agent-config-sync
 
+A small sync tool that keeps `.claude/` and `.codex/` strictly mirrored inside project folders.
+
 [中文 README](README.md)
 
 ## What It Does
@@ -47,11 +49,11 @@ agent-config-sync doctor --root /path/to/workspace
 
 ## macOS launchd Example
 
-The repository includes a generic example file: `launchd/com.example.agent-config-sync.plist`.
+The repository includes a generic example file: `launchd/com.yupunit.agent-config-sync.plist`.
 
 Copy it to:
 
-`~/Library/LaunchAgents/com.example.agent-config-sync.plist`
+`~/Library/LaunchAgents/com.yupunit.agent-config-sync.plist`
 
 Only the watched root after `--root` needs to be changed, for example `/path/to/workspace`.
 
@@ -63,7 +65,7 @@ The example uses shell expansion with `$HOME`, so you do not need to hardcode yo
 Enable or restart it with:
 
 ```bash
-launchctl unload -w ~/Library/LaunchAgents/com.example.agent-config-sync.plist || true
-launchctl load -w  ~/Library/LaunchAgents/com.example.agent-config-sync.plist
-launchctl kickstart -k gui/$(id -u)/com.example.agent-config-sync
+launchctl unload -w ~/Library/LaunchAgents/com.yupunit.agent-config-sync.plist || true
+launchctl load -w  ~/Library/LaunchAgents/com.yupunit.agent-config-sync.plist
+launchctl kickstart -k gui/$(id -u)/com.yupunit.agent-config-sync
 ```

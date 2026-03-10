@@ -1,5 +1,7 @@
 # agent-config-sync
 
+在工程目录里自动保持 `.claude/` 与 `.codex/` 双向严格一致的同步工具。
+
 [English README](README.en.md)
 
 ## 你要的功能（按流程描述）
@@ -47,11 +49,11 @@ agent-config-sync doctor --root /path/to/workspace
 
 ## 全局后台（launchd）
 
-仓库提供了一个通用示例文件 `launchd/com.example.agent-config-sync.plist`。
+仓库提供了一个通用示例文件 `launchd/com.yupunit.agent-config-sync.plist`。
 
 把它复制到：
 
-`~/Library/LaunchAgents/com.example.agent-config-sync.plist`
+`~/Library/LaunchAgents/com.yupunit.agent-config-sync.plist`
 
 只需要按你的实际情况修改 `--root` 后面的监听目录，例如 `/path/to/workspace`。
 
@@ -63,7 +65,7 @@ agent-config-sync doctor --root /path/to/workspace
 启用/停用：
 
 ```bash
-launchctl unload -w ~/Library/LaunchAgents/com.example.agent-config-sync.plist || true
-launchctl load -w  ~/Library/LaunchAgents/com.example.agent-config-sync.plist
-launchctl kickstart -k gui/$(id -u)/com.example.agent-config-sync
+launchctl unload -w ~/Library/LaunchAgents/com.yupunit.agent-config-sync.plist || true
+launchctl load -w  ~/Library/LaunchAgents/com.yupunit.agent-config-sync.plist
+launchctl kickstart -k gui/$(id -u)/com.yupunit.agent-config-sync
 ```
