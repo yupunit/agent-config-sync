@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.example.agent-config-sync</string>
+
+    <key>ProgramArguments</key>
+    <array>
+      <string>/bin/zsh</string>
+      <string>-lc</string>
+      <string>exec "$HOME/.local/bin/agent-config-sync" run --root /path/to/workspace --debounce-ms 300 &gt;&gt; "$HOME/Library/Logs/agent-config-sync.out.log" 2&gt;&gt; "$HOME/Library/Logs/agent-config-sync.err.log"</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>RUST_LOG</key>
+      <string>info</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+  </dict>
+</plist>
